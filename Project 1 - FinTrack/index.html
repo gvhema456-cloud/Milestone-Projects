@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="FinTrack - A personal income and expense management dashboard.">
+
+    <title>FinTrack | Personal Finance Manager</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">✿</span>
+                <h2>FinTrack</h2>
+            </div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav class="navigation" aria-label="Main navigation">
+
+                <button class="nav-item active" data-view="dashboard">
+                    <span>▦</span> Dashboard
+                </button>
+
+                <button class="nav-item" data-view="transactions">
+                    <span>⇄</span> Transactions
+                </button>
+
+                <button class="nav-item" data-view="analytics">
+                    <span>◔</span> Analytics
+                </button>
+
+                <button class="nav-item" data-view="calendar">
+                    <span>▣</span> Calendar
+                </button>
+
+                <button class="nav-item" data-view="budgets">
+                    <span>◈</span> Budgets
+                </button>
+
+            </nav>
+
+            <p class="menu-heading preferences-heading">PREFERENCES</p>
+
+            <nav class="navigation" aria-label="User preferences">
+
+                <button class="nav-item" data-view="profile">
+                    <span>♙</span> My Profile
+                </button>
+
+                <button class="nav-item" data-view="settings">
+                    <span>⚙</span> Settings
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-profile">
+                    <div class="avatar" id="sidebar-avatar">H</div>
+
+                    <div>
+                        <h4 id="sidebar-name">My Profile</h4>
+                        <small>Personal Account</small>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- ================= MAIN CONTENT ================= -->
+
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+                <div>
+                    <p class="welcome-text">WELCOME BACK!</p>
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="today-date">
+                        <span>▣</span>
+                        <span id="current-date">Loading date...</span>
+                    </div>
+
+                    <button class="profile-button" data-view="profile"
+                        aria-label="Open profile">
+                        <span class="avatar" id="header-avatar">H</span>
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- ================= DASHBOARD ================= -->
+
+            <section class="page-section active" id="dashboard">
+
+                <div class="section-intro">
+                    <div>
+                        <h2>Hello, <span id="welcome-name">there</span>! 👋</h2>
+                        <p>Here's your financial overview.</p>
+                    </div>
+
+                    <button class="primary-btn" data-view="transactions">
+                        + Add Transaction
+                    </button>
+                </div>
+
+
+                <!-- SUMMARY CARDS -->
+
+                <div class="summary">
+
+                    <div class="summary-card income-card">
+                        <div class="card-top">
+                            <span>Total Income</span>
+                            <span class="card-icon">↗</span>
+                        </div>
+
+                        <h2 id="total-income">₹0.00</h2>
+                        <small>Money received</small>
+                    </div>
+
+
+                    <div class="summary-card expense-card">
+                        <div class="card-top">
+                            <span>Total Expenses</span>
+                            <span class="card-icon">↘</span>
+                        </div>
+
+                        <h2 id="total-expenses">₹0.00</h2>
+                        <small>Money spent</small>
+                    </div>
+
+
+                    <div class="summary-card balance-card">
+                        <div class="card-top">
+                            <span>Current Balance</span>
+                            <span class="card-icon">◈</span>
+                        </div>
+
+                        <h2 id="balance">₹0.00</h2>
+                        <small>Your available balance</small>
+                    </div>
+
+                </div>
+
+
+                <!-- DASHBOARD CHARTS -->
+
+                <div class="dashboard-grid">
+
+                    <div class="content-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <h3>Income vs Expenses</h3>
+                                <p>Your monthly financial activity</p>
+                            </div>
+
+                            <select id="dashboard-period"
+                                aria-label="Select chart period">
+                                <option value="6">Last 6 months</option>
+                                <option value="12">Last 12 months</option>
+                            </select>
+                        </div>
+
+                        <div id="income-expense-chart" class="chart-container"
+                            aria-label="Monthly income and expense chart">
+                            <p class="chart-placeholder">
+                                Your monthly chart will appear here.
+                            </p>
+                        </div>
+
+                        <div class="chart-legend">
+                            <span><i class="legend-dot income-dot"></i> Income</span>
+                            <span><i class="legend-dot expense-dot"></i> Expenses</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="content-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <h3>Expense Categories</h3>
+                                <p>Where your money goes</p>
+                            </div>
+                        </div>
+
+                        <div id="category-chart" class="category-chart">
+                            <p class="chart-placeholder">
+                                Category analysis will appear here.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT TRANSACTIONS -->
+
+                <div class="content-card recent-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Recent Transactions</h3>
+                            <p>Your latest financial activities</p>
+                        </div>
+
+                        <button class="text-btn" data-view="transactions">
+                            View All →
+                        </button>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recent-transactions">
+                            </tbody>
+                        </table>
+
+                        <p class="empty-message" id="recent-empty">
+                            No transactions yet. Start tracking your money!
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= TRANSACTIONS ================= -->
+
+            <section class="page-section" id="transactions">
+
+               <div class="section-intro">
+                  <div>
+                      <h2>Transactions</h2>
+                      <p>Manage all your income and expenses.</p>
+                  </div>
+
+                  <button type="button" data-export-csv class="primary-btn">
+                      ↓ Export CSV
+                  </button>
+                </div>
+
+
+                <!-- ADD TRANSACTION FORM -->
+
+                <div class="content-card">
+
+                    <h3>Add New Transaction</h3>
+                    <p class="form-subtitle">
+                        Enter the details of your financial activity.
+                    </p>
+
+                    <form id="transaction-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="description">Description</label>
+                                <input type="text" id="description"
+                                    placeholder="e.g. Monthly salary" required>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="amount">Amount (₹)</label>
+                                <input type="number" id="amount"
+                                    placeholder="Enter amount"
+                                    min="0.01" step="0.01" required>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="type">Transaction Type</label>
+
+                                <select id="type" required>
+                                    <option value="">Select Type</option>
+                                    <option value="income">Income</option>
+                                    <option value="expense">Expense</option>
+                                </select>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="category">Category</label>
+
+                                <select id="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Salary">Salary</option>
+                                    <option value="Food">Food</option>
+                                    <option value="Education">Education</option>
+                                    <option value="Transport">Transport</option>
+                                    <option value="Shopping">Shopping</option>
+                                    <option value="Entertainment">Entertainment</option>
+                                    <option value="Healthcare">Healthcare</option>
+                                    <option value="Bills">Bills</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="date">Date</label>
+                                <input type="date" id="date" required>
+                            </div>
+
+                        </div>
+
+                        <p id="error-message" role="alert"></p>
+
+                        <button type="submit" class="primary-btn">
+                            + Add Transaction
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- TRANSACTION LIST -->
+
+                <div class="content-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Transaction History</h3>
+                            <p>Search and manage your records.</p>
+                        </div>
+                    </div>
+
+
+                    <div class="filter-bar">
+
+                        <input type="search" id="search-transaction"
+                            placeholder="Search transactions..."
+                            aria-label="Search transactions">
+
+                        <select id="filter-type" aria-label="Filter by type">
+                            <option value="all">All Types</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+
+                        <select id="filter-category"
+                            aria-label="Filter by category">
+                            <option value="all">All Categories</option>
+                            <option value="Salary">Salary</option>
+                            <option value="Food">Food</option>
+                            <option value="Education">Education</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="transaction-list">
+                            </tbody>
+
+                        </table>
+
+                        <p class="empty-message" id="transaction-empty">
+                            No transactions found.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= ANALYTICS ================= -->
+
+            
+                
+<section id="analytics" class="page-section">
+    <div class="section-heading">
+        <div>
+            <h2>Financial Analytics</h2>
+            <p>Understand your income, expenses and savings.</p>
+        </div>
+    </div>
+
+    <div class="analytics-summary">
+        <div class="analytics-card">
+            <h3>Savings Rate</h3>
+            <p id="savings-rate">0%</p>
+            <span>Percentage of income saved</span>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Total Transactions</h3>
+            <p id="total-transactions">0</p>
+            <span>All recorded transactions</span>
+        </div>
+    </div>
+
+    <div class="analytics-grid">
+        <div class="chart-card">
+            <h3>Income vs Expenses</h3>
+            <canvas id="analytics-income-expense-chart"></canvas>
+
+        </div>
+
+        <div class="chart-card">
+            <h3>Expense Breakdown</h3>
+            <canvas id="analytics-expense-category-chart"></canvas>
+            </div>
+    </div>
+
+    <div class="insights-card">
+        <h3>Monthly Insights</h3>
+        <p id="monthly-insights">
+            Your financial insights will appear here.
+        </p>
+    </div>
+</section>
+
+
+
+            <!-- ================= CALENDAR ================= -->
+
+            <section class="page-section" id="calendar">
+
+                <div class="section-intro">
+                    <div>
+                        <h2>Financial Calendar</h2>
+                        <p>View your transactions by date.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+
+                    <div class="calendar-header">
+
+                        <button id="previous-month" class="icon-btn"
+                            aria-label="Previous month">←</button>
+
+                        <h3 id="calendar-month">Month Year</h3>
+
+                        <button id="next-month" class="icon-btn"
+                            aria-label="Next month">→</button>
+
+                    </div>
+
+                    <div class="calendar-grid" id="calendar-grid">
+
+                        <div class="calendar-day-name">Sun</div>
+                        <div class="calendar-day-name">Mon</div>
+                        <div class="calendar-day-name">Tue</div>
+                        <div class="calendar-day-name">Wed</div>
+                        <div class="calendar-day-name">Thu</div>
+                        <div class="calendar-day-name">Fri</div>
+                        <div class="calendar-day-name">Sat</div>
+
+                    </div>
+
+                    <div class="calendar-legend">
+                        <span>🟢 Income</span>
+                        <span>🔴 Expense</span>
+                    </div>
+
+                    <div id="calendar-transactions">
+                        <p class="empty-message">
+                            Select a date to view its transactions.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= BUDGETS ================= -->
+
+            <section class="page-section" id="budgets">
+
+                <div class="section-intro">
+                    <div>
+                        <h2>Budget Planner</h2>
+                        <p>Set spending limits and stay in control of your money.</p>
+                    </div>
+                </div>
+
+
+                <div class="content-card">
+
+                    <h3>Create a Monthly Budget</h3>
+
+                    <form id="budget-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="budget-category">Category</label>
+
+                                <select id="budget-category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Food">Food</option>
+                                    <option value="Education">Education</option>
+                                    <option value="Transport">Transport</option>
+                                    <option value="Shopping">Shopping</option>
+                                    <option value="Entertainment">Entertainment</option>
+                                    <option value="Healthcare">Healthcare</option>
+                                    <option value="Bills">Bills</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="budget-amount">Monthly Limit (₹)</label>
+
+                                <input type="number" id="budget-amount"
+                                    min="0.01" step="0.01"
+                                    placeholder="Enter budget amount" required>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="primary-btn">
+                            + Set Budget
+                        </button>
+
+                        <p id="budget-error" role="alert"></p>
+
+                    </form>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <h3>Your Budgets</h3>
+
+                    <div id="budget-list">
+                        <p class="empty-message">
+                            No budgets created yet.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= PROFILE ================= -->
+
+            <section class="page-section" id="profile">
+
+                <div class="section-intro">
+                    <div>
+                        <h2>My Profile</h2>
+                        <p>Manage your personal display information.</p>
+                    </div>
+                </div>
+
+
+                <div class="content-card profile-card">
+
+                    <div class="profile-avatar-section">
+
+                        <div class="large-avatar" id="profile-avatar">H</div>
+
+                        <div>
+                            <h3 id="profile-display-name">My Profile</h3>
+                            <p>Personal Finance Manager</p>
+                        </div>
+
+                    </div>
+
+
+                    <form id="profile-form">
+
+                        <div class="form-group">
+                            <label for="profile-name">Display Name</label>
+
+                            <input type="text" id="profile-name"
+                                placeholder="Enter your display name"
+                                maxlength="40">
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="profile-currency">Preferred Currency</label>
+
+                            <select id="profile-currency">
+                                <option value="INR">Indian Rupee (₹)</option>
+                                <option value="USD">US Dollar ($)</option>
+                                <option value="EUR">Euro (€)</option>
+                                <option value="GBP">British Pound (£)</option>
+                            </select>
+                        </div>
+
+
+                        <button type="submit" class="primary-btn">
+                            Save Profile
+                        </button>
+
+                        <p id="profile-message" role="status"></p>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= SETTINGS ================= -->
+
+            <section class="page-section" id="settings">
+
+                <div class="section-intro">
+                    <div>
+                        <h2>Settings</h2>
+                        <p>Personalize your FinTrack experience.</p>
+                    </div>
+                </div>
+
+
+                <div class="content-card">
+
+                    <div class="setting-item">
+
+                        <div>
+                            <h3>Dark Mode</h3>
+                            <p>Switch between light and dark appearance.</p>
+                        </div>
+
+                        <label class="switch">
+                            <input type="checkbox" id="dark-mode-toggle">
+                            <span class="slider"></span>
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-item">
+
+                        <div>
+                            <h3>Export Transactions</h3>
+                            <p>Download your financial records as a CSV file.</p>
+                        </div>
+
+                        <button type="button" class="secondary-btn"
+                            data-export-csv>
+                            ↓ Export CSV
+                        </button>
+
+                    </div>
+
+
+                    <div class="setting-item">
+
+                        <div>
+                            <h3>Clear All Transactions</h3>
+                            <p>Remove all saved transaction records.</p>
+                        </div>
+
+                        <button type="button" class="danger-btn"
+                            id="clear-transactions">
+                            Clear Data
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="footer">
+                <p>© 2026 FinTrack. Made for smarter money management. 💜</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
