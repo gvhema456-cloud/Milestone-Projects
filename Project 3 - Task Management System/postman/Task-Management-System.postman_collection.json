@@ -1,0 +1,152 @@
+{
+  "info": {
+    "name": "Task Management System API",
+    "description": "API tests for the Task Management System milestone. Set baseUrl to your local or deployed API URL.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "taskId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "Create Task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "if (body.data && body.data._id) pm.collectionVariables.set('taskId', body.data._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Complete Node.js Assignment\",\n  \"description\": \"Build a REST API using Express\",\n  \"priority\": \"High\",\n  \"status\": \"Pending\",\n  \"dueDate\": \"2026-12-20\"\n}"
+        },
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "Get All Tasks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "Get Task by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "Update Task",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Progress\",\n  \"priority\": \"Medium\"\n}"
+        },
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "Filter by Status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?status=Pending"
+      }
+    },
+    {
+      "name": "Filter by Priority",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?priority=High"
+      }
+    },
+    {
+      "name": "Search by Title",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?search=assignment"
+      }
+    },
+    {
+      "name": "Sort Latest First",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?sort=latest"
+      }
+    },
+    {
+      "name": "Task Statistics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/stats"
+      }
+    },
+    {
+      "name": "Invalid Task ID (error test)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/not-a-valid-id"
+      }
+    },
+    {
+      "name": "Create Task Without Title (validation test)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"This should fail validation\"\n}"
+        },
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "Delete Task",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    }
+  ]
+}
